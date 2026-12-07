@@ -1,0 +1,51 @@
+---
+name: typescript-strict
+description: Quy tắc TypeScript strict cho offline-notes — strict mode, tránh any, chọn type vs interface, import type, typing Dexie EntityTable. Dùng khi viết/sửa bất kỳ file .ts/.tsx nào.
+---
+
+# TypeScript strict
+
+## Compiler
+- `tsconfig.app.json` bật `"strict": true`, giữ `noUnusedLocals`, `noUnusedParameters`,
+  `noFallthroughCasesInSwitch`, `verbatimModuleSyntax` (mặc định template Vite).
+- Build phải pass `tsc -b` (chạy trong `npm run build`).
+
+## Tránh `any`
+- Cấm `any` (eslint `@typescript-eslint/no-explicit-any`). Dùng `unknown` rồi narrowing:
+  ```ts
+  catch (err: unknown) {
+    const message = err instanceof Error ? err.message : String(err);
+  }
+  ```
+- Không dùng non-null assertion `!` khi có thể kiểm tra thực sự (ngoại lệ chấp nhận:
+  `document.getElementById('root')!` ở `main.tsx`).
+- Không ép kiểu `as` để “cho qua” lỗi; chỉ `as` khi thật sự biết rõ hơn compiler.
+
+## `type` vs `interface`
+- `interface` cho hình dạng entity/dữ liệu có thể mở rộng: `interface Note { ... }`.
+- `type` cho props component, union, alias, kiểu hàm: `type NoteInput = Pick<Note, 'title' | 'content'>`.
+
+## `import type`
+- Với `verbatimModuleSyntax`, import chỉ dùng làm type phải là `import type`:
+  ```ts
+  import type { Note } from '../db';
+  import { db } from '../db';
+  ```
+
+## Dexie EntityTable
+```ts
+import Dexie, { type EntityTable } from 'dexie';
+
+export interface Note {
+  id: number;
+  title: string;
+  content: string;
+  updatedAt: number;
+}
+
+export const db = new Dexie('OfflineNotesDB') as Dexie & {
+  notes: EntityTable<Note, 'id'>; // 'id' là primary key auto-increment → optional khi add()
+};
+```
+- Dùng `EntityTable<T, 'id'>` (Dexie ≥ 4) để `add()` không đòi `id`.
+- Kiểu trả về của hook nên khai báo rõ (`type UseNotesResult = {...}`).
