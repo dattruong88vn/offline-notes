@@ -22,8 +22,9 @@ description: Quy tắc TypeScript strict cho offline-notes — strict mode, trá
 - Không ép kiểu `as` để “cho qua” lỗi; chỉ `as` khi thật sự biết rõ hơn compiler.
 
 ## `type` vs `interface`
-- `interface` cho hình dạng entity/dữ liệu có thể mở rộng: `interface Note { ... }`.
-- `type` cho props component, union, alias, kiểu hàm: `type NoteInput = Pick<Note, 'title' | 'content'>`.
+- `interface` cho **mọi kiểu object** (entity, props, kết quả hook) — bắt buộc bởi
+  `@typescript-eslint/consistent-type-definitions`: `interface Note { ... }`, `interface NoteFormProps { ... }`.
+- `type` chỉ cho union, alias, mapped/utility type, kiểu hàm: `type NoteInput = Pick<Note, 'title' | 'content'>`.
 
 ## `import type`
 - Với `verbatimModuleSyntax`, import chỉ dùng làm type phải là `import type`:
@@ -48,4 +49,4 @@ export const db = new Dexie('OfflineNotesDB') as Dexie & {
 };
 ```
 - Dùng `EntityTable<T, 'id'>` (Dexie ≥ 4) để `add()` không đòi `id`.
-- Kiểu trả về của hook nên khai báo rõ (`type UseNotesResult = {...}`).
+- Kiểu trả về của hook nên khai báo rõ (`interface UseNotesResult { ... }`).

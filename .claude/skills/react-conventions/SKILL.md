@@ -19,13 +19,13 @@ description: Quy ước viết React component và hook cho offline-notes — c�
 
 ## Typing props
 ```tsx
-type NoteListProps = {
+interface NoteListProps {
   notes: Note[];
   onEdit: (note: Note) => void;
   onDelete: (id: number) => void;
-};
+}
 ```
-- Dùng `type` cho props; callback đặt tên `onXxx`, handler nội bộ `handleXxx`.
+- Dùng `interface` cho props (rule `consistent-type-definitions`); callback đặt tên `onXxx`, handler nội bộ `handleXxx`.
 - Không dùng `React.FC`; không dùng `any`.
 - Prop tùy chọn dùng `?` và có giá trị mặc định khi destructure.
 
