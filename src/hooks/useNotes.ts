@@ -9,7 +9,7 @@ interface UseNotesResult {
   notes: Note[];
   isLoading: boolean;
   addNote: (input: NoteInput) => Promise<Note['id']>;
-  updateNote: (id: Note['id'], input: NoteInput) => Promise<void>;
+  updateNote: (base: Note, input: NoteInput) => Promise<void>;
   removeNote: (id: Note['id']) => Promise<void>;
 }
 
@@ -25,8 +25,14 @@ async function addNote(input: NoteInput): Promise<Note['id']> {
   return db.notes.add({ ...normalize(input), updatedAt: Date.now() });
 }
 
-async function updateNote(id: Note['id'], input: NoteInput): Promise<void> {
-  const updated = await db.notes.update(id, { ...normalize(input), updatedAt: Date.now() });
+async function updateNote(base: Note, input: NoteInput): Promise<void> {
+  const next = normalize(input);
+  const changes: Partial<NoteInput> = {};
+  if (next.title !== base.title) changes.title = next.title;
+  if (next.content !== base.content) changes.content = next.content;
+  if (Object.keys(changes).length === 0) return;
+
+  const updated = await db.notes.update(base.id, { ...changes, updatedAt: Date.now() });
   if (updated === 0) {
     throw new Error('Không tìm thấy ghi chú');
   }

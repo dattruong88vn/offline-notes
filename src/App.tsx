@@ -20,7 +20,7 @@ function App() {
 
   async function handleSubmit(input: NoteInput) {
     if (editingNote) {
-      await updateNote(editingNote.id, input);
+      await updateNote(editingNote, input);
       setEditingNote(null);
     } else {
       await addNote(input);
