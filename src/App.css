@@ -130,3 +130,14 @@ textarea:focus-visible {
   color: var(--text-muted);
   font-size: 0.875rem;
 }
+
+.auth-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.auth-button__error {
+  margin: 0;
+  color: var(--danger);
+}
