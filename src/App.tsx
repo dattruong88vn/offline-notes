@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { AuthButton } from './components/AuthButton';
 import { NoteForm } from './components/NoteForm';
 import { NoteList } from './components/NoteList';
+import { UpdatePrompt } from './components/UpdatePrompt';
 import type { Note } from './db';
 import { useNotes } from './hooks/useNotes';
 import type { NoteInput } from './hooks/useNotes';
@@ -63,6 +64,8 @@ function App() {
           <AuthButton />
         </div>
       </header>
+
+      <UpdatePrompt />
 
       <main className="app__main">
         <section aria-labelledby="form-heading">
