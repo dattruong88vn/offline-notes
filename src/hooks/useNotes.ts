@@ -8,9 +8,9 @@ export type NoteInput = Pick<Note, 'title' | 'content'>;
 interface UseNotesResult {
   notes: Note[];
   isLoading: boolean;
-  addNote: (input: NoteInput) => Promise<number>;
-  updateNote: (id: number, input: NoteInput) => Promise<void>;
-  removeNote: (id: number) => Promise<void>;
+  addNote: (input: NoteInput) => Promise<Note['id']>;
+  updateNote: (id: Note['id'], input: NoteInput) => Promise<void>;
+  removeNote: (id: Note['id']) => Promise<void>;
 }
 
 function normalize(input: NoteInput): NoteInput {
@@ -21,18 +21,18 @@ function normalize(input: NoteInput): NoteInput {
   return { title, content: input.content.trim() };
 }
 
-async function addNote(input: NoteInput): Promise<number> {
+async function addNote(input: NoteInput): Promise<Note['id']> {
   return db.notes.add({ ...normalize(input), updatedAt: Date.now() });
 }
 
-async function updateNote(id: number, input: NoteInput): Promise<void> {
+async function updateNote(id: Note['id'], input: NoteInput): Promise<void> {
   const updated = await db.notes.update(id, { ...normalize(input), updatedAt: Date.now() });
   if (updated === 0) {
-    throw new Error(`Không tìm thấy ghi chú #${String(id)}`);
+    throw new Error(`Không tìm thấy ghi chú #${id}`);
   }
 }
 
-async function removeNote(id: number): Promise<void> {
+async function removeNote(id: Note['id']): Promise<void> {
   await db.notes.delete(id);
 }
 
