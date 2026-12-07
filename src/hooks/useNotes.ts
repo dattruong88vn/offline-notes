@@ -28,7 +28,7 @@ async function addNote(input: NoteInput): Promise<Note['id']> {
 async function updateNote(id: Note['id'], input: NoteInput): Promise<void> {
   const updated = await db.notes.update(id, { ...normalize(input), updatedAt: Date.now() });
   if (updated === 0) {
-    throw new Error(`Không tìm thấy ghi chú #${id}`);
+    throw new Error('Không tìm thấy ghi chú');
   }
 }
 

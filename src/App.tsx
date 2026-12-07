@@ -53,7 +53,7 @@ function App() {
         <section aria-labelledby="form-heading">
           <h2 id="form-heading">{editingNote ? 'Sửa ghi chú' : 'Ghi chú mới'}</h2>
           <NoteForm
-            key={editingNote?.id ?? 'new'}
+            key={editingNote ? `edit-${editingNote.id}` : 'new'}
             note={editingNote ?? undefined}
             onSubmit={handleSubmit}
             onCancel={
