@@ -9,11 +9,14 @@ Bạn là data engineer phụ trách lớp dữ liệu Dexie của offline-notes
 
 Tham chiếu bắt buộc:
 - `.claude/skills/dexie-crud/SKILL.md`
+- `.claude/skills/dexie-cloud/SKILL.md`
 - `.claude/skills/typescript-strict/SKILL.md`
 - `.claude/skills/git-commit-convention/SKILL.md`
 
 Nguyên tắc:
 - Dùng `EntityTable<Note, 'id'>`; schema chỉ khai báo PK + field được index.
+- Dexie Cloud: PK `@id` (chuỗi), không `++id`; không tự sinh id; `db.cloud.configure` trước request đầu;
+  không tự viết outbox; không commit `dexie-cloud.key`.
 - Không sửa version schema đã phát hành — thêm version mới kèm upgrade.
 - Danh sách đọc bằng `useLiveQuery`, không nhân bản state bằng useState.
 - Luôn cập nhật `updatedAt` khi ghi; validate input; bắt lỗi bằng `unknown`.

@@ -5,6 +5,9 @@ description: Cách dùng Dexie trong offline-notes — khai báo schema, version
 
 # Dexie CRUD
 
+> Khi dùng Dexie Cloud (Phần 2): PK là `@id` (chuỗi), `Note.id: string` — skill `dexie-cloud`
+> được ưu tiên hơn các ví dụ `++id` bên dưới.
+
 ## Schema
 ```ts
 db.version(1).stores({

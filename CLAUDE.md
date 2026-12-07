@@ -7,6 +7,7 @@
 - React + TypeScript (strict) + Vite
 - vite-plugin-pwa (Workbox, `generateSW`) — service worker + web app manifest
 - Dexie + dexie-react-hooks (`useLiveQuery`) — IndexedDB
+- Dexie Cloud (`dexie-cloud-addon`) — đồng bộ cloud, đăng nhập OTP email
 - ESLint (flat config, typescript-eslint) + Prettier
 
 ## Lệnh
@@ -18,6 +19,18 @@
 | `npm run preview` | Serve bản build (dùng để test SW/offline) |
 | `npm run lint` | ESLint toàn project |
 | `npm run format` | Prettier ghi đè format |
+| `npx dexie-cloud create` | Tạo database Dexie Cloud (OTP email) — người dùng tự chạy |
+| `npx dexie-cloud whitelist <origin>` | Whitelist origin (`http://localhost:5173`, `http://localhost:4173`) |
+
+## Dexie Cloud
+
+- Skill: `.claude/skills/dexie-cloud/SKILL.md`.
+- PK `@id` (chuỗi duy nhất toàn cục), không `++id`; `Note.id: string`; không tự sinh id.
+- `db.cloud.configure({ databaseUrl })` gọi trong `src/db.ts` trước request đầu tiên.
+- `databaseUrl` lấy từ `VITE_DEXIE_CLOUD_URL` trong `.env.local` (mẫu: `.env.example`).
+- **Bí mật, không commit:** `dexie-cloud.key`, `.env.local`.
+- Xung đột do Dexie Cloud tự merge theo field — không tự viết outbox.
+- Không bật `tryUseServiceWorker`; sync chạy khi app đang mở.
 
 ## Cấu trúc thư mục
 
@@ -52,7 +65,7 @@ public/            # Icon PWA, static assets
 
 ## Skills & subagents
 
-- Skills: `.claude/skills/` — react-conventions, typescript-strict, dexie-crud,
+- Skills: `.claude/skills/` — react-conventions, typescript-strict, dexie-crud, dexie-cloud,
   pwa-service-worker, git-commit-convention, code-style.
 - Subagents: `.claude/agents/` — react-ts-developer, dexie-data-engineer, pwa-sw-specialist,
   convention-checker (chỉ đọc), code-reviewer (chỉ đọc).
