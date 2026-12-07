@@ -58,10 +58,18 @@ public/            # Icon PWA, static assets
 2. Trước khi commit: `npm run lint` và `npm run build` phải pass.
 3. Conventional Commits, tiếng Anh: `type(scope): short description`
    (type: feat, fix, chore, docs, refactor, style, test, build).
-4. Chỉ `git add` đúng các file của bước đó — không `git add .` bừa bãi. Không push.
+4. Chỉ `git add` đúng các file của bước đó — không `git add .` bừa bãi. Chỉ push khi được yêu cầu.
 5. Sau mỗi commit: in hash + message và 1 dòng tóm tắt.
 6. Chỉ làm đúng phạm vi yêu cầu, không thêm tính năng ngoài danh sách.
 7. Lỗi lint/build phát hiện trong bước nào thì sửa trong chính bước đó trước khi commit.
+
+## Git flow
+
+- `main`: nhánh ổn định, **không commit trực tiếp**.
+- `develop`: nhánh làm việc — mọi commit code/docs đều thực hiện trên `develop`.
+- Khi xong một đợt: `npm run lint` + `npm run build` pass trên `develop`, rồi merge vào `main`:
+  `git switch main && git merge --no-ff develop && git switch develop`.
+- Remote: `origin` (GitHub). Push `develop`/`main` chỉ khi được yêu cầu.
 
 ## Skills & subagents
 

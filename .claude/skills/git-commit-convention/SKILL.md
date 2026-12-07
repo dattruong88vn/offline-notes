@@ -23,9 +23,14 @@ type(scope): short description
 - Không `git add .` / `git add -A` bừa bãi. Add đúng file: `git add src/db.ts`.
 - Kiểm tra `git status` và `git diff --cached --stat` trước khi commit.
 - Không commit `node_modules/`, `dist/`, `dev-dist/`, file `.env`, `.claude/settings.local.json`.
-- Không push.
+- Chỉ push khi được yêu cầu.
+
+## Nhánh (git flow)
+- Commit trên `develop`; **không commit trực tiếp lên `main`**.
+- Merge vào `main` bằng `git merge --no-ff develop` sau khi lint + build pass trên `develop`.
 
 ## Checklist trước khi commit
+- [ ] Đang ở nhánh `develop` (`git branch --show-current`)
 - [ ] `npm run lint` pass (từ bước có ESLint)
 - [ ] `npm run build` pass
 - [ ] `git diff --cached` chỉ chứa file thuộc bước này
