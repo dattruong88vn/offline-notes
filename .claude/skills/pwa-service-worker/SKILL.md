@@ -59,7 +59,7 @@ VitePWA({
 2. DevTools → Application → Service Workers: trạng thái **activated and is running**.
 3. Application → Cache Storage: có `workbox-precache-v2-...` chứa index.html, JS, CSS, icon.
 4. Network → chọn **Offline** (hoặc tick Offline ở tab Service Workers) → reload: app vẫn mở.
-5. CRUD khi offline → kiểm tra IndexedDB (Application → IndexedDB → OfflineNotesDB).
+5. CRUD khi offline → kiểm tra IndexedDB (Application → IndexedDB → NotesDB).
 6. Lighthouse/Application → Manifest: không có lỗi installability.
 
 ## Debug

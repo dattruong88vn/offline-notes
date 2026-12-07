@@ -5,13 +5,12 @@ description: Cách dùng Dexie trong offline-notes — khai báo schema, version
 
 # Dexie CRUD
 
-> Khi dùng Dexie Cloud (Phần 2): PK là `@id` (chuỗi), `Note.id: string` — skill `dexie-cloud`
-> được ưu tiên hơn các ví dụ `++id` bên dưới.
+> Project dùng Dexie Cloud: PK là `@id` (chuỗi), `Note.id: string` — xem thêm skill `dexie-cloud`.
 
 ## Schema
 ```ts
 db.version(1).stores({
-  notes: '++id, title, updatedAt', // ++id = PK auto-increment; title, updatedAt = index
+  notes: '@id, title, updatedAt', // @id = PK chuỗi do Dexie Cloud sinh; title, updatedAt = index
 });
 ```
 - Chuỗi schema chỉ liệt kê **PK + các field cần index**. Field không index (vd. `content`)
@@ -21,7 +20,7 @@ db.version(1).stores({
 ## Versioning
 - **Không sửa** `version(1)` sau khi đã phát hành. Thay đổi schema → thêm version mới:
   ```ts
-  db.version(2).stores({ notes: '++id, title, updatedAt, pinned' }).upgrade((tx) =>
+  db.version(2).stores({ notes: '@id, title, updatedAt, pinned' }).upgrade((tx) =>
     tx.table('notes').toCollection().modify((n) => { n.pinned = false; }),
   );
   ```
@@ -33,9 +32,11 @@ const notes = useLiveQuery(() => db.notes.orderBy('updatedAt').reverse().toArray
 // undefined trong lần render đầu (đang load) → xử lý trạng thái loading.
 
 await db.notes.add({ title, content, updatedAt: Date.now() });
-await db.notes.update(id, { title, content, updatedAt: Date.now() });
+await db.notes.update(id, { title, updatedAt: Date.now() }); // chỉ ghi field thực sự đổi
 await db.notes.delete(id);
 ```
+- `update()` chỉ truyền các field người dùng đã đổi (so với bản gốc lúc bắt đầu sửa), để Dexie Cloud
+  merge theo field không ghi đè thay đổi từ thiết bị khác.
 - `useLiveQuery` tự re-render khi bảng thay đổi — **không** tự giữ state danh sách bằng useState.
 - Luôn cập nhật `updatedAt` khi add/update.
 - Validate input (trim, title không rỗng) trước khi ghi.

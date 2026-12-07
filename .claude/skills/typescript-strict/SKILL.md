@@ -36,16 +36,17 @@ description: Quy tắc TypeScript strict cho offline-notes — strict mode, trá
 ## Dexie EntityTable
 ```ts
 import Dexie, { type EntityTable } from 'dexie';
+import dexieCloud from 'dexie-cloud-addon';
 
 export interface Note {
-  id: number;
+  id: string; // Dexie Cloud sinh (@id)
   title: string;
   content: string;
   updatedAt: number;
 }
 
-export const db = new Dexie('OfflineNotesDB') as Dexie & {
-  notes: EntityTable<Note, 'id'>; // 'id' là primary key auto-increment → optional khi add()
+export const db = new Dexie('NotesDB', { addons: [dexieCloud] }) as Dexie & {
+  notes: EntityTable<Note, 'id'>; // 'id' là primary key do Dexie Cloud sinh → optional khi add()
 };
 ```
 - Dùng `EntityTable<T, 'id'>` (Dexie ≥ 4) để `add()` không đòi `id`.

@@ -69,7 +69,8 @@ await db.cloud.logout();
 ## Xung đột
 - Dexie Cloud **tự merge theo từng field** (update thay đổi field nào thì sync field đó).
 - **Không** tự viết outbox / hàng đợi sync / cờ `dirty`.
-- Dùng `update(id, changes)` thay vì `put()` toàn bộ object để merge theo field hoạt động tốt.
+- Dùng `update(id, changes)` thay vì `put()` toàn bộ object, và `changes` **chỉ chứa field thực sự đổi**
+  (so với bản gốc lúc bắt đầu sửa) — ghi cả field không đổi sẽ ghi đè thay đổi từ thiết bị khác.
 
 ## Bảo mật
 - `dexie-cloud.key` (client id/secret do `npx dexie-cloud create` sinh) là **bí mật** —
