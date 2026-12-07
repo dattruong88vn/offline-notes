@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Edit(/.claude/skills/typescript-strict/**)",
+      "Edit(/.claude/skills/pwa-service-worker/**)",
+      "Edit(/.claude/skills/dexie-crud/**)",
+      "Edit(/.claude/skills/dexie-cloud/**)",
+      "Bash(npm run *)",
+      "Bash(npx prettier *)",
+      "Bash(git ls-remote *)",
+      "Edit(/.claude/skills/git-commit-convention/**)"
+    ]
+  }
+}
