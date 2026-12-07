@@ -17,8 +17,8 @@ description: Quy tắc TypeScript strict cho offline-notes — strict mode, trá
     const message = err instanceof Error ? err.message : String(err);
   }
   ```
-- Không dùng non-null assertion `!` khi có thể kiểm tra thực sự (ngoại lệ chấp nhận:
-  `document.getElementById('root')!` ở `main.tsx`).
+- Không dùng non-null assertion `!` (bị chặn bởi `@typescript-eslint/no-non-null-assertion`);
+  kiểm tra null thực sự rồi `throw` hoặc early return.
 - Không ép kiểu `as` để “cho qua” lỗi; chỉ `as` khi thật sự biết rõ hơn compiler.
 
 ## `type` vs `interface`
