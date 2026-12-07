@@ -1,17 +1,20 @@
 import { useState } from 'react';
 
+import { AuthButton } from './components/AuthButton';
 import { NoteForm } from './components/NoteForm';
 import { NoteList } from './components/NoteList';
 import type { Note } from './db';
 import { useNotes } from './hooks/useNotes';
 import type { NoteInput } from './hooks/useNotes';
 import { useOnlineStatus } from './hooks/useOnlineStatus';
+import { useSyncIndicator } from './hooks/useSyncIndicator';
 
 import './App.css';
 
 function App() {
   const { notes, isLoading, addNote, updateNote, removeNote } = useNotes();
   const isOnline = useOnlineStatus();
+  const syncIndicator = useSyncIndicator();
   const [editingNote, setEditingNote] = useState<Note | null>(null);
   const [listError, setListError] = useState<string | null>(null);
 
@@ -40,13 +43,25 @@ function App() {
     <div className="app">
       <header className="app__header">
         <h1>Offline Notes</h1>
-        <span
-          className={`status-badge ${isOnline ? 'status-badge--online' : 'status-badge--offline'}`}
-          role="status"
-          aria-live="polite"
-        >
-          {isOnline ? 'Online' : 'Offline'}
-        </span>
+        <div className="app__header-actions">
+          <span
+            className={`status-badge ${isOnline ? 'status-badge--online' : 'status-badge--offline'}`}
+            role="status"
+            aria-live="polite"
+          >
+            {isOnline ? 'Online' : 'Offline'}
+          </span>
+          {syncIndicator && (
+            <span
+              className={`status-badge status-badge--${syncIndicator.indicator}`}
+              role="status"
+              aria-live="polite"
+            >
+              {syncIndicator.label}
+            </span>
+          )}
+          <AuthButton />
+        </div>
       </header>
 
       <main className="app__main">

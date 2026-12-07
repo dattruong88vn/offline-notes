@@ -12,6 +12,14 @@
   margin-bottom: 1.5rem;
 }
 
+.app__header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
 .app__main {
   display: grid;
   gap: 2rem;
@@ -42,6 +50,22 @@
 
 .status-badge--offline {
   color: var(--danger);
+}
+
+.status-badge--syncing {
+  color: var(--accent);
+}
+
+.status-badge--synced {
+  color: var(--success);
+}
+
+.status-badge--error {
+  color: var(--danger);
+}
+
+.status-badge--signed-out {
+  color: var(--text-muted);
 }
 
 button {
