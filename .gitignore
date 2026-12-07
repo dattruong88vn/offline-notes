@@ -25,4 +25,5 @@ dist-ssr
 
 # Dexie Cloud
 dexie-cloud.key
+dexie-cloud.json
 .env.local
