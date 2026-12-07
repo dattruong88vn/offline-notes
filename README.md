@@ -41,9 +41,9 @@ cp .env.example .env.local                      # rồi điền VITE_DEXIE_CLOUD
 - Sync chỉ chạy **khi app đang mở** (không bật `tryUseServiceWorker`). Service worker của app chỉ
   precache app shell, không cache hay chặn request tới Dexie Cloud.
 - Thay đổi khi offline được lưu vào IndexedDB và tự đẩy lên cloud khi có mạng lại.
-- Xung đột được Dexie Cloud **merge theo từng field được ghi**: field nào được ghi ở cả 2 nơi thì bản
-  sau cùng thắng (last write wins). Vì `updateNote` hiện ghi cả `title` và `content` mỗi lần lưu, trên
-  thực tế lần lưu sau cùng thắng cả ghi chú.
+- Xung đột được Dexie Cloud **merge theo từng field**. `updateNote` chỉ ghi các field người dùng thực
+  sự đổi (so với bản lúc mở form), nên sửa field khác nhau ở 2 nơi thì giữ cả hai; sửa cùng một field
+  thì bản sau cùng thắng (last write wins).
 
 ## Checklist kiểm thử offline
 
@@ -106,11 +106,11 @@ cp .env.example .env.local                      # rồi điền VITE_DEXIE_CLOUD
       Kỳ vọng: khi offline badge là "Offline" và CRUD vẫn chạy; bật mạng lại thì thiết bị 1 chuyển
       "Đã đồng bộ" và thiết bị 2 (đang mở) cập nhật mà không cần reload.
 - [ ] **5. Sửa cùng 1 ghi chú ở 2 thiết bị khi offline, bật mạng lại: kiểm tra kết quả merge.**
-      Kỳ vọng: không mất ghi chú, không tạo bản trùng; 2 thiết bị hội tụ về cùng một nội dung. Hiện
-      `updateNote` luôn ghi cả `title` và `content`, nên bản được đẩy lên sau cùng thắng **cả hai field**
-      (kể cả khi mỗi thiết bị chỉ sửa một field). Ghi lại kết quả thực tế quan sát được.
-      Hạn chế đã biết: form sửa giữ một bản chụp (snapshot) của ghi chú, nên thay đổi từ xa đối với ghi
-      chú đang mở trong form sẽ không hiện ra, và bấm "Lưu thay đổi" sẽ ghi đè thay đổi đó.
+      Kỳ vọng: không mất ghi chú, không tạo bản trùng; 2 thiết bị hội tụ về cùng một nội dung.
+      - Thiết bị 1 chỉ sửa `title`, thiết bị 2 chỉ sửa `content` → giữ cả hai thay đổi.
+      - Cả 2 cùng sửa `title` → bản được đẩy lên sau cùng thắng.
+      Lưu ý: form sửa giữ bản chụp lúc mở form, nên thay đổi từ xa với ghi chú đang mở không hiện trong
+      form; khi lưu chỉ field bạn đã đổi bị ghi, các field khác giữ thay đổi từ xa.
 - [ ] **6. `npm run build && npm run preview`: app vẫn mở được khi offline (Service Worker) và sync hoạt
       động khi có mạng.**
       Cách: mở http://localhost:4173 (origin đã whitelist), đăng nhập, bật Offline rồi reload. Kỳ vọng: app
