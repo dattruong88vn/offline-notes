@@ -10,7 +10,7 @@ description: Cấu hình và debug PWA cho offline-notes — vite-plugin-pwa, we
 VitePWA({
   registerType: 'autoUpdate',
   injectRegister: 'auto',
-  includeAssets: ['favicon.svg'],
+  includeManifestIcons: false, // globPatterns đã quét icon trong dist/
   manifest: {
     name: 'Offline Notes',
     short_name: 'Notes',
@@ -26,11 +26,16 @@ VitePWA({
     ],
   },
   workbox: {
-    globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}'],
+    globPatterns: ['**/*.{js,css,html,svg,png,ico}'], // manifest do plugin tự thêm
     navigateFallback: '/index.html',
+    cleanupOutdatedCaches: true,
   },
 });
 ```
+- **Tránh precache trùng**: `globPatterns` đã quét mọi file trong `dist/` (kể cả `public/`).
+  Thêm `includeAssets`, để `includeManifestIcons` mặc định, hoặc thêm `webmanifest` vào glob
+  sẽ tạo entry trùng trong `sw.js`. Kiểm tra:
+  `grep -o 'url:"[^"]*"' dist/sw.js | sort | uniq -d` phải rỗng.
 - `tsconfig.app.json` → `"types": ["vite/client", "vite-plugin-pwa/client"]` để có type cho
   `virtual:pwa-register`.
 - Icon 192 và 512 là bắt buộc để installable.
